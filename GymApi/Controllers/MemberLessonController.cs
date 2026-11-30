@@ -59,5 +59,14 @@ namespace GymApi.Controllers
             return Ok("Az összerendelés sikeresen törölve.");
         }
 
+        [HttpGet("allMembersAllLessons")]
+        public async Task<IActionResult> GetAllMembersAllLessons()
+        {
+            var membersWithLessons = await _context.Members
+                .Include(m => m.Lessons)
+                .ToListAsync();
+
+            return Ok(membersWithLessons);
+        }
     }
 }
