@@ -85,6 +85,34 @@ namespace GymApi.Controllers
                 return StatusCode(400, new { message = e.Message });
             }
         }
+
+        [HttpPut("update")]
+        public async Task<IActionResult> Update([FromQuery] Guid id, UpdateLessonDTO updateLessonDto)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.FirstOrDefaultAsync(x => x.Id == id);
+
+                if (lesson == null)
+                {
+                    return StatusCode(404, new { message = "Ilyen azonosítóval nincs óra." });
+                }
+
+                lesson.Name = updateLessonDto.Name;
+                lesson.Trainer = updateLessonDto.Trainer;
+                lesson.DurationMinutes = updateLessonDto.DurationMinutes;
+                lesson.Level = updateLessonDto.Level;
+
+                await _context.SaveChangesAsync();
+
+                return StatusCode(200, lesson);
+            }
+            catch (Exception e)
+            {
+                return StatusCode(400, new { message = e.Message });
+            }
+        }
+
     }
 }
 
