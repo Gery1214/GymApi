@@ -1,6 +1,6 @@
 ﻿namespace GymApi.Models.DTOs
 {
-    public class AddNewLesson
+    public class UpdateLessonDTO
     {
         public string? Name { get; set; }
         public string? Trainer { get; set; }

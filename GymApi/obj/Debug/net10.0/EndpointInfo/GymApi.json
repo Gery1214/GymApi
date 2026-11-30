@@ -22,17 +22,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AddNewLesson"
+                "$ref": "#/components/schemas/AddNewLessonDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/AddNewLesson"
+                "$ref": "#/components/schemas/AddNewLessonDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/AddNewLesson"
+                "$ref": "#/components/schemas/AddNewLessonDTO"
               }
             }
           },
@@ -45,10 +45,20 @@
         }
       }
     },
-    "/lessons/allLesson": {
-      "get": {
+    "/lessons/deleteLesson": {
+      "delete": {
         "tags": [
           "Lessons"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -60,7 +70,7 @@
   },
   "components": {
     "schemas": {
-      "AddNewLesson": {
+      "AddNewLessonDTO": {
         "type": "object",
         "properties": {
           "name": {

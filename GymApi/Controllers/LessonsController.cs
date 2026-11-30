@@ -18,7 +18,7 @@ namespace GymApi.Controllers
         }
 
         [HttpPost("newLesson")]
-        public async Task<IActionResult> NewLesson(AddNewLesson newLessonDto)
+        public async Task<IActionResult> NewLesson(AddNewLessonDTO newLessonDto)
         {
             try
             {
@@ -45,6 +45,7 @@ namespace GymApi.Controllers
                 return StatusCode(400, new { message = e.Message });
             }
         }
+
         [HttpGet("allLesson")]
         public async Task<IActionResult> AllLesson()
         {

@@ -1,12 +1,18 @@
 [
   {
     "ContainingType": "GymApi.Controllers.LessonsController",
-    "Method": "AllLesson",
-    "RelativePath": "lessons/allLesson",
-    "HttpMethod": "GET",
+    "Method": "DeleteLesson",
+    "RelativePath": "lessons/deleteLesson",
+    "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": false
+      }
+    ],
     "ReturnTypes": []
   },
   {
@@ -19,7 +25,7 @@
     "Parameters": [
       {
         "Name": "newLessonDto",
-        "Type": "GymApi.Models.DTOs.AddNewLesson",
+        "Type": "GymApi.Models.DTOs.AddNewLessonDTO",
         "IsRequired": true
       }
     ],
