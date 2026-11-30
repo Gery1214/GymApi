@@ -1,0 +1,40 @@
+﻿using GymApi.Models;
+using GymApi.Models.DTOs;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace GymApi.Controllers
+{
+    [Route("memberlesson")]
+    [ApiController]
+    public class MemberLessonController : ControllerBase
+    {
+        private readonly GymdbContext _context; 
+
+        public MemberLessonController(GymdbContext context)
+        {
+            _context = context;
+        }
+        [HttpPost("assignLesson")]
+        public async Task<IActionResult> AssignLesson([FromBody] AssignLessonDTO assignLessonDTO)
+        {
+            var member = await _context.Members
+                .Include(m => m.Lessons)
+                .FirstOrDefaultAsync(m => m.Id == assignLessonDTO.MemberId);
+
+            var lesson = await _context.Lessons
+                .FirstOrDefaultAsync(l => l.Id == assignLessonDTO.LessonId);
+
+            if (member == null || lesson == null)
+            {
+                return NotFound("Nincs ilyen óra vagy tag");
+            }
+
+            member.Lessons.Add(lesson);
+            await _context.SaveChangesAsync();
+
+            return Ok("Sikeresen feliratkoztál az órára");
+        }
+    }
+}

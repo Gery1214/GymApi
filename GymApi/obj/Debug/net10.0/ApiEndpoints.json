@@ -1,6 +1,32 @@
 [
   {
     "ContainingType": "GymApi.Controllers.LessonsController",
+    "Method": "AllLesson",
+    "RelativePath": "lessons/allLesson",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GymApi.Controllers.LessonsController",
+    "Method": "ById",
+    "RelativePath": "lessons/byId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GymApi.Controllers.LessonsController",
     "Method": "DeleteLesson",
     "RelativePath": "lessons/deleteLesson",
     "HttpMethod": "DELETE",
@@ -26,6 +52,43 @@
       {
         "Name": "newLessonDto",
         "Type": "GymApi.Models.DTOs.AddNewLessonDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GymApi.Controllers.LessonsController",
+    "Method": "Update",
+    "RelativePath": "lessons/update",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": false
+      },
+      {
+        "Name": "updateLessonDto",
+        "Type": "GymApi.Models.DTOs.UpdateLessonDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GymApi.Controllers.MemberLessonController",
+    "Method": "AssignLesson",
+    "RelativePath": "memberlesson/assignLesson",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "assignLessonDTO",
+        "Type": "GymApi.Models.DTOs.AssignLessonDTO",
         "IsRequired": true
       }
     ],
