@@ -1,5 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using GymApi.Models;
+using GymApi.Models.DTOs;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymApi.Controllers
 {
@@ -7,6 +10,60 @@ namespace GymApi.Controllers
     [ApiController]
     public class LessonsController : ControllerBase
     {
+        private readonly GymdbContext _context;
 
+        public LessonsController(GymdbContext context)
+        {
+            _context = context;
+        }
+
+        [HttpPost("newLesson")]
+        public async Task<IActionResult> NewLesson(AddNewLesson newLessonDto)
+        {
+            try
+            {
+                var lesson = new Lesson
+                {
+                    Name = newLessonDto.Name,
+                    Trainer = newLessonDto.Trainer,
+                    DurationMinutes = newLessonDto.DurationMinutes,
+                    Level = newLessonDto.Level,
+                };
+
+                if (lesson != null)
+                {
+                    await _context.Lessons.AddAsync(lesson);
+                    await _context.SaveChangesAsync();
+
+                    return StatusCode(201, lesson);
+                }
+
+                return StatusCode(404, lesson);
+            }
+            catch (Exception e)
+            {
+                return StatusCode(400, new { message = e.Message });
+            }
+        }
+        [HttpGet("allLesson")]
+        public async Task<IActionResult> AllLesson()
+        {
+            try
+            {
+                var lessons = await _context.Lessons.ToListAsync();
+
+                if (lessons == null || lessons.Count == 0)
+                {
+                    return StatusCode(404, new { message = "Nincs még felvitt óra az adatbázisban." });
+                }
+
+                return StatusCode(200, lessons);
+            }
+            catch (Exception e)
+            {
+                return StatusCode(400, new { message = e.Message });
+            }
+        }
     }
 }
+
