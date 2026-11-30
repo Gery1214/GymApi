@@ -65,6 +65,26 @@ namespace GymApi.Controllers
                 return StatusCode(400, new { message = e.Message });
             }
         }
+
+        [HttpGet("byId")]
+        public async Task<IActionResult> ById([FromQuery] Guid id)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.FirstOrDefaultAsync(x => x.Id == id);
+
+                if (lesson == null)
+                {
+                    return StatusCode(404, new { message = "Ilyen azonosítóval nem található óra." });
+                }
+
+                return StatusCode(200, lesson);
+            }
+            catch (Exception e)
+            {
+                return StatusCode(400, new { message = e.Message });
+            }
+        }
     }
 }
 
