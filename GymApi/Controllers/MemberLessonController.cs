@@ -68,5 +68,20 @@ namespace GymApi.Controllers
 
             return Ok(membersWithLessons);
         }
+
+        [HttpGet("memberAndLessons")]
+        public async Task<IActionResult> GetMemberAndLessons([FromQuery] Guid id)
+        {
+            var member = await _context.Members
+                .Include(m => m.Lessons)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (member == null)
+            {
+                return NotFound("Ilyen azonosítóval nincs tag.");
+            }
+
+            return Ok(member.Lessons);
+        }
     }
 }
