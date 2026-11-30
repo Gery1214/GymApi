@@ -131,10 +131,10 @@ C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\staticweb
 C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\staticwebassets.development.json
 C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\GymApi.csproj.Up2Date
 C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\GymApi.dll
 C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\refint\GymApi.dll
 C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\GymApi.pdb
 C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\GymApi.genruntimeconfig.cache
 C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\ref\GymApi.dll
+C:\Users\simon-kovacsg\Desktop\Backend\GymApi\GymApi\obj\Debug\net10.0\GymApi.sourcelink.json
